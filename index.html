@@ -1,91 +1,29 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json">
-<title>旅行英文手機卡</title>
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旅行英文">
+<link rel="manifest" href="manifest.json"><title>旅行英文手機卡</title>
 <style>
 body{margin:0;background:#f7f7f7;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC",Arial,sans-serif;text-align:center;padding:18px}
-h1{font-size:24px;margin:12px 0 8px}
-.meta{font-size:14px;color:#666;margin-bottom:12px}
+h1{font-size:24px;margin:12px 0 8px}.meta{font-size:14px;color:#666;margin-bottom:12px}
 .card{background:white;border:1px solid #ddd;border-radius:22px;min-height:330px;padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.05)}
-.cat{font-size:15px;color:#666;margin-bottom:16px}
-.en{font-size:27px;line-height:1.28;margin-bottom:22px}
-.zh{font-size:22px;line-height:1.35;color:#444}
+.cat{font-size:15px;color:#666;margin-bottom:16px}.en{font-size:26px;line-height:1.28;margin-bottom:22px}.zh{font-size:21px;line-height:1.35;color:#444}
 .controls{margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-button,select{font-size:17px;border:0;border-radius:22px;padding:10px 14px;background:#e9e9e9;color:#007aff}
-select{color:#222;max-width:180px}
+button,select{font-size:16px;border:0;border-radius:22px;padding:10px 14px;background:#e9e9e9;color:#007aff}select{color:#222;max-width:180px}
 .small{margin-top:12px;font-size:12px;color:#777;line-height:1.45}
-</style>
-</head>
-<body>
-<h1>✈️ 旅行英文手機卡</h1>
-<div id="meta" class="meta">1 / 1</div>
-<div class="card">
-<div id="cat" class="cat"></div>
-<div id="en" class="en">Loading...</div>
-<div id="zh" class="zh"></div>
-</div>
-<div class="controls">
-<button id="prev">⬅️</button>
-<button id="speak">🔊 發音</button>
-<button id="next">➡️</button>
-</div>
-<div class="controls">
-<select id="filter"></select>
-<button id="shuffle">隨機</button>
-</div>
+</style></head><body>
+<h1>✈️ 旅行英文手機卡</h1><div id="meta" class="meta">1 / 1</div>
+<div class="card"><div id="cat" class="cat"></div><div id="en" class="en">Loading...</div><div id="zh" class="zh"></div></div>
+<div class="controls"><button id="prev">⬅️</button><button id="speak">🔊 發音</button><button id="next">➡️</button></div>
+<div class="controls"><select id="filter"></select><button id="shuffle">隨機</button><button id="hidezh">隱藏中文</button></div>
 <div class="small">Safari 開啟網址後，可「分享 → 加入主畫面」。發音使用 iPhone 內建英文語音。</div>
 <script>
-var allCards=[["餐廳", "I'd like a table for two.", "我想要兩人座位。"], ["餐廳", "May I see the menu?", "我可以看菜單嗎？"], ["餐廳", "I'll have this one.", "我要點這一道。"], ["餐廳", "No onions, please.", "請不要加洋蔥。"], ["餐廳", "Could we get the bill?", "可以幫我們結帳嗎？"], ["餐廳", "Can I get this to go?", "可以外帶嗎？"], ["機場", "Where is my gate?", "我的登機門在哪裡？"], ["機場", "When does boarding start?", "什麼時候開始登機？"], ["飯店", "I'd like to check in.", "我要辦理入住。"], ["飯店", "Can I get extra towels?", "可以多給我毛巾嗎？"], ["交通", "Please take me here.", "請載我到這裡。"], ["交通", "How much is the fare?", "車資多少錢？"], ["購物", "How much is this?", "這多少錢？"], ["購物", "Can I pay by card?", "可以刷卡嗎？"], ["緊急", "I need help.", "我需要幫助。"], ["緊急", "I need a doctor.", "我需要醫生。"]];
-var cards=allCards.slice();
-var i=0;
-var meta=document.getElementById("meta");
-var cat=document.getElementById("cat");
-var en=document.getElementById("en");
-var zh=document.getElementById("zh");
-var filter=document.getElementById("filter");
-
-function render(){
-  var c=cards[i];
-  cat.textContent=c[0];
-  en.textContent=c[1];
-  zh.textContent=c[2];
-  meta.textContent=(i+1)+" / "+cards.length;
-}
-function nextCard(){i=(i+1)%cards.length;render();}
-function prevCard(){i=(i-1+cards.length)%cards.length;render();}
-function speakCard(){
-  if(!window.speechSynthesis){alert("請用 Safari 開啟");return;}
-  var u=new SpeechSynthesisUtterance(cards[i][1]);
-  u.lang="en-US";
-  u.rate=0.88;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
-function shuffleCards(){
-  for(var a=cards.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=cards[a];cards[a]=cards[b];cards[b]=t;}
-  i=0;render();
-}
-function setupFilter(){
-  var cats=["全部"];
-  for(var k=0;k<allCards.length;k++){if(cats.indexOf(allCards[k][0])<0)cats.push(allCards[k][0]);}
-  for(var k=0;k<cats.length;k++){var o=document.createElement("option");o.value=cats[k];o.textContent=cats[k];filter.appendChild(o);}
-  filter.onchange=function(){
-    cards=[];
-    for(var k=0;k<allCards.length;k++){if(filter.value==="全部"||allCards[k][0]===filter.value)cards.push(allCards[k]);}
-    i=0;render();
-  };
-}
-document.getElementById("next").onclick=nextCard;
-document.getElementById("prev").onclick=prevCard;
-document.getElementById("speak").onclick=speakCard;
-document.getElementById("shuffle").onclick=shuffleCards;
-setupFilter();
-render();
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
-</script>
-</body>
-</html>
+var allCards=[["機場", "Where is the check-in counter?", "報到櫃台在哪裡？"], ["機場", "I'd like to check in.", "我要辦理登機。"], ["機場", "Can I check in online?", "我可以線上報到嗎？"], ["機場", "Do I need to show my passport?", "我需要出示護照嗎？"], ["機場", "Where is my gate?", "我的登機門在哪裡？"], ["機場", "When does boarding start?", "什麼時候開始登機？"], ["機場", "Is the flight on time?", "班機準時嗎？"], ["機場", "Has the gate changed?", "登機門有更改嗎？"], ["機場", "Where can I pick up my luggage?", "我可以在哪裡領行李？"], ["機場", "My luggage is missing.", "我的行李不見了。"], ["機場", "Can I bring this on the plane?", "這個可以帶上飛機嗎？"], ["機場", "Where is immigration?", "入境審查在哪裡？"], ["海關", "I'm here for sightseeing.", "我是來觀光的。"], ["海關", "I'm staying for five days.", "我會停留五天。"], ["海關", "I'm staying at this hotel.", "我住在這間飯店。"], ["海關", "Here is my return ticket.", "這是我的回程機票。"], ["海關", "I have nothing to declare.", "我沒有東西要申報。"], ["海關", "I'm traveling with my family.", "我和家人一起旅行。"], ["飯店", "I have a reservation.", "我有訂房。"], ["飯店", "Can I check in early?", "我可以提早入住嗎？"], ["飯店", "Can I leave my luggage here?", "我可以把行李寄放在這裡嗎？"], ["飯店", "What time is check-out?", "幾點退房？"], ["飯店", "I'd like to check out.", "我要辦理退房。"], ["飯店", "Can I get extra towels?", "可以多給我毛巾嗎？"], ["飯店", "The air conditioner isn't working.", "冷氣不能用。"], ["飯店", "The room is too noisy.", "房間太吵了。"], ["飯店", "Can I change rooms?", "我可以換房間嗎？"], ["飯店", "Is breakfast included?", "早餐有包含嗎？"], ["飯店", "What is the Wi-Fi password?", "Wi-Fi 密碼是什麼？"], ["餐廳", "I'd like a table for two.", "我想要兩人座位。"], ["餐廳", "Do you have a table available?", "現在有位子嗎？"], ["餐廳", "May I see the menu?", "我可以看菜單嗎？"], ["餐廳", "Do you have an English menu?", "有英文菜單嗎？"], ["餐廳", "What do you recommend?", "你推薦什麼？"], ["餐廳", "I'll have this one.", "我要點這一道。"], ["餐廳", "I'd like the same thing.", "我要一樣的。"], ["餐廳", "No onions, please.", "請不要加洋蔥。"], ["餐廳", "Less spicy, please.", "請不要太辣。"], ["餐廳", "Can I get this to go?", "可以外帶嗎？"], ["餐廳", "Could we get the bill?", "可以幫我們結帳嗎？"], ["餐廳", "Can we split the bill?", "我們可以分開結帳嗎？"], ["餐廳", "Can I pay by card?", "可以刷卡嗎？"], ["餐廳", "The food is delicious.", "餐點很好吃。"], ["早餐", "Do you serve breakfast?", "你們有供應早餐嗎？"], ["早餐", "I'd like a cup of coffee.", "我想要一杯咖啡。"], ["早餐", "I'd like tea, please.", "我想要茶，謝謝。"], ["早餐", "Can I have scrambled eggs?", "我可以點炒蛋嗎？"], ["早餐", "Do you have toast?", "有吐司嗎？"], ["早餐", "I'd like orange juice.", "我想要柳橙汁。"], ["交通", "Where is the subway station?", "地鐵站在哪裡？"], ["交通", "Which line should I take?", "我應該搭哪一條線？"], ["交通", "How much is the fare?", "車資多少錢？"], ["交通", "Does this bus go downtown?", "這班公車有到市中心嗎？"], ["交通", "Please take me here.", "請載我到這裡。"], ["交通", "How long does it take?", "需要多久時間？"], ["交通", "Can you stop here?", "可以在這裡停嗎？"], ["交通", "I want to go to the airport.", "我要去機場。"], ["交通", "Is this seat taken?", "這個位子有人坐嗎？"], ["交通", "Where can I buy a ticket?", "我在哪裡買票？"], ["問路", "Excuse me, where is this place?", "不好意思，這個地方在哪裡？"], ["問路", "How do I get there?", "我要怎麼去那裡？"], ["問路", "Is it far from here?", "離這裡遠嗎？"], ["問路", "Can I walk there?", "我可以走路去嗎？"], ["問路", "Please show me on the map.", "請在地圖上指給我看。"], ["問路", "I'm lost.", "我迷路了。"], ["購物", "How much is this?", "這多少錢？"], ["購物", "Do you have a larger size?", "有大一號嗎？"], ["購物", "Do you have a smaller size?", "有小一號嗎？"], ["購物", "Can I try this on?", "我可以試穿嗎？"], ["購物", "Do you accept credit cards?", "你們接受信用卡嗎？"], ["購物", "Can I get a tax refund?", "可以退稅嗎？"], ["購物", "Can you give me a discount?", "可以算便宜一點嗎？"], ["購物", "I'll take it.", "我要買這個。"], ["購物", "I'm just looking, thank you.", "我只是看看，謝謝。"], ["購物", "Can I get a receipt?", "可以給我收據嗎？"], ["便利店", "Where is the nearest convenience store?", "最近的便利商店在哪裡？"], ["便利店", "Do you sell SIM cards?", "你們有賣 SIM 卡嗎？"], ["便利店", "Can you heat this up?", "可以幫我加熱嗎？"], ["便利店", "I need a bottle of water.", "我需要一瓶水。"], ["便利店", "Do you have an ATM?", "這裡有提款機嗎？"], ["便利店", "Can I pay with cash?", "可以付現金嗎？"], ["景點", "What time does it open?", "幾點開門？"], ["景點", "What time does it close?", "幾點關門？"], ["景點", "How much is the entrance fee?", "門票多少錢？"], ["景點", "Can I take photos here?", "這裡可以拍照嗎？"], ["景點", "Is there a guided tour?", "有導覽嗎？"], ["景點", "Where is the restroom?", "洗手間在哪裡？"], ["緊急", "I need help.", "我需要幫助。"], ["緊急", "Please call the police.", "請幫我報警。"], ["緊急", "I need a doctor.", "我需要醫生。"], ["緊急", "Where is the nearest hospital?", "最近的醫院在哪裡？"], ["緊急", "I lost my wallet.", "我的錢包不見了。"], ["緊急", "I lost my passport.", "我的護照不見了。"], ["緊急", "I don't feel well.", "我覺得不舒服。"], ["緊急", "I'm allergic to peanuts.", "我對花生過敏。"], ["餐廳", "Can I have water, please?", "我可以要水嗎？"], ["餐廳", "Do you have water?", "你們有水嗎？"], ["餐廳", "I'd like water.", "我想要水。"], ["餐廳", "Where can I buy water?", "我在哪裡可以買水？"], ["餐廳", "How much is water?", "水多少錢？"], ["餐廳", "Can I have coffee, please?", "我可以要咖啡嗎？"], ["餐廳", "Do you have coffee?", "你們有咖啡嗎？"], ["餐廳", "I'd like coffee.", "我想要咖啡。"], ["餐廳", "Where can I buy coffee?", "我在哪裡可以買咖啡？"], ["餐廳", "How much is coffee?", "咖啡多少錢？"], ["餐廳", "Can I have tea, please?", "我可以要茶嗎？"], ["餐廳", "Do you have tea?", "你們有茶嗎？"], ["餐廳", "I'd like tea.", "我想要茶。"], ["餐廳", "Where can I buy tea?", "我在哪裡可以買茶？"], ["餐廳", "How much is tea?", "茶多少錢？"], ["餐廳", "Can I have rice, please?", "我可以要飯嗎？"], ["餐廳", "Do you have rice?", "你們有飯嗎？"], ["餐廳", "I'd like rice.", "我想要飯。"], ["餐廳", "Where can I buy rice?", "我在哪裡可以買飯？"], ["餐廳", "How much is rice?", "飯多少錢？"], ["餐廳", "Can I have noodles, please?", "我可以要麵嗎？"], ["餐廳", "Do you have noodles?", "你們有麵嗎？"], ["餐廳", "I'd like noodles.", "我想要麵。"], ["餐廳", "Where can I buy noodles?", "我在哪裡可以買麵？"], ["餐廳", "How much is noodles?", "麵多少錢？"], ["餐廳", "Can I have chicken, please?", "我可以要雞肉嗎？"], ["餐廳", "Do you have chicken?", "你們有雞肉嗎？"], ["餐廳", "I'd like chicken.", "我想要雞肉。"], ["餐廳", "Where can I buy chicken?", "我在哪裡可以買雞肉？"], ["餐廳", "How much is chicken?", "雞肉多少錢？"], ["餐廳", "Can I have beef, please?", "我可以要牛肉嗎？"], ["餐廳", "Do you have beef?", "你們有牛肉嗎？"], ["餐廳", "I'd like beef.", "我想要牛肉。"], ["餐廳", "Where can I buy beef?", "我在哪裡可以買牛肉？"], ["餐廳", "How much is beef?", "牛肉多少錢？"], ["餐廳", "Can I have fish, please?", "我可以要魚嗎？"], ["餐廳", "Do you have fish?", "你們有魚嗎？"], ["餐廳", "I'd like fish.", "我想要魚。"], ["餐廳", "Where can I buy fish?", "我在哪裡可以買魚？"], ["餐廳", "How much is fish?", "魚多少錢？"], ["餐廳", "Can I have vegetables, please?", "我可以要蔬菜嗎？"], ["餐廳", "Do you have vegetables?", "你們有蔬菜嗎？"], ["餐廳", "I'd like vegetables.", "我想要蔬菜。"], ["餐廳", "Where can I buy vegetables?", "我在哪裡可以買蔬菜？"], ["餐廳", "How much is vegetables?", "蔬菜多少錢？"], ["餐廳", "Can I have dessert, please?", "我可以要甜點嗎？"], ["餐廳", "Do you have dessert?", "你們有甜點嗎？"], ["餐廳", "I'd like dessert.", "我想要甜點。"], ["餐廳", "Where can I buy dessert?", "我在哪裡可以買甜點？"], ["餐廳", "How much is dessert?", "甜點多少錢？"], ["購物", "Can I have this shirt, please?", "我可以要這件襯衫嗎？"], ["購物", "Do you have this shirt?", "你們有這件襯衫嗎？"], ["購物", "I'd like this shirt.", "我想要這件襯衫。"], ["購物", "Where can I buy this shirt?", "我在哪裡可以買這件襯衫？"], ["購物", "How much is this shirt?", "這件襯衫多少錢？"], ["購物", "Can I have this jacket, please?", "我可以要這件外套嗎？"], ["購物", "Do you have this jacket?", "你們有這件外套嗎？"], ["購物", "I'd like this jacket.", "我想要這件外套。"], ["購物", "Where can I buy this jacket?", "我在哪裡可以買這件外套？"], ["購物", "How much is this jacket?", "這件外套多少錢？"], ["購物", "Can I have this bag, please?", "我可以要這個包包嗎？"], ["購物", "Do you have this bag?", "你們有這個包包嗎？"], ["購物", "I'd like this bag.", "我想要這個包包。"], ["購物", "Where can I buy this bag?", "我在哪裡可以買這個包包？"], ["購物", "How much is this bag?", "這個包包多少錢？"], ["購物", "Can I have this souvenir, please?", "我可以要這個紀念品嗎？"], ["購物", "Do you have this souvenir?", "你們有這個紀念品嗎？"], ["購物", "I'd like this souvenir.", "我想要這個紀念品。"], ["購物", "Where can I buy this souvenir?", "我在哪裡可以買這個紀念品？"], ["購物", "How much is this souvenir?", "這個紀念品多少錢？"], ["便利店", "Can I have a charger, please?", "我可以要充電器嗎？"], ["便利店", "Do you have a charger?", "你們有充電器嗎？"], ["便利店", "I'd like a charger.", "我想要充電器。"], ["便利店", "Where can I buy a charger?", "我在哪裡可以買充電器？"], ["便利店", "How much is a charger?", "充電器多少錢？"], ["便利店", "Can I have a power bank, please?", "我可以要行動電源嗎？"], ["便利店", "Do you have a power bank?", "你們有行動電源嗎？"], ["便利店", "I'd like a power bank.", "我想要行動電源。"], ["便利店", "Where can I buy a power bank?", "我在哪裡可以買行動電源？"], ["便利店", "How much is a power bank?", "行動電源多少錢？"], ["便利店", "Can I have an umbrella, please?", "我可以要雨傘嗎？"], ["便利店", "Do you have an umbrella?", "你們有雨傘嗎？"], ["便利店", "I'd like an umbrella.", "我想要雨傘。"], ["便利店", "Where can I buy an umbrella?", "我在哪裡可以買雨傘？"], ["便利店", "How much is an umbrella?", "雨傘多少錢？"], ["便利店", "Can I have medicine, please?", "我可以要藥嗎？"], ["便利店", "Do you have medicine?", "你們有藥嗎？"], ["便利店", "I'd like medicine.", "我想要藥。"], ["便利店", "Where can I buy medicine?", "我在哪裡可以買藥？"], ["便利店", "How much is medicine?", "藥多少錢？"], ["問路", "Where is the station?", "車站在哪裡？"], ["問路", "How do I get to the station?", "我要怎麼去車站？"], ["問路", "Is the station nearby?", "車站在附近嗎？"], ["問路", "How do I get to the restroom?", "我要怎麼去洗手間？"], ["問路", "Is the restroom nearby?", "洗手間在附近嗎？"], ["問路", "Where is the night market?", "夜市在哪裡？"], ["問路", "How do I get to the night market?", "我要怎麼去夜市？"], ["問路", "Is the night market nearby?", "夜市在附近嗎？"], ["問路", "Where is the hotel?", "飯店在哪裡？"], ["問路", "How do I get to the hotel?", "我要怎麼去飯店？"], ["問路", "Is the hotel nearby?", "飯店在附近嗎？"], ["問路", "Where is the taxi stand?", "計程車招呼站在哪裡？"], ["問路", "How do I get to the taxi stand?", "我要怎麼去計程車招呼站？"], ["問路", "Is the taxi stand nearby?", "計程車招呼站在附近嗎？"], ["問路", "Where is the bus stop?", "公車站在哪裡？"], ["問路", "How do I get to the bus stop?", "我要怎麼去公車站？"], ["問路", "Is the bus stop nearby?", "公車站在附近嗎？"]]; var cards=allCards.slice(); var i=0; var showZh=true;
+var meta=document.getElementById("meta"), cat=document.getElementById("cat"), en=document.getElementById("en"), zh=document.getElementById("zh"), filter=document.getElementById("filter");
+function render(){var c=cards[i];cat.textContent=c[0];en.textContent=c[1];zh.textContent=showZh?c[2]:"";meta.textContent=(i+1)+" / "+cards.length;}
+function nextCard(){i=(i+1)%cards.length;render();} function prevCard(){i=(i-1+cards.length)%cards.length;render();}
+function speakCard(){if(!window.speechSynthesis){alert("請用 Safari 開啟");return;}var u=new SpeechSynthesisUtterance(cards[i][1]);u.lang="en-US";u.rate=0.88;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function shuffleCards(){for(var a=cards.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=cards[a];cards[a]=cards[b];cards[b]=t;}i=0;render();}
+function setupFilter(){var cats=["全部"];for(var k=0;k<allCards.length;k++){if(cats.indexOf(allCards[k][0])<0)cats.push(allCards[k][0]);}for(var k=0;k<cats.length;k++){var o=document.createElement("option");o.value=cats[k];o.textContent=cats[k];filter.appendChild(o);}filter.onchange=function(){cards=[];for(var k=0;k<allCards.length;k++){if(filter.value==="全部"||allCards[k][0]===filter.value)cards.push(allCards[k]);}i=0;render();};}
+document.getElementById("next").onclick=nextCard;document.getElementById("prev").onclick=prevCard;document.getElementById("speak").onclick=speakCard;document.getElementById("shuffle").onclick=shuffleCards;document.getElementById("hidezh").onclick=function(){showZh=!showZh;this.textContent=showZh?"隱藏中文":"顯示中文";render();};
+setupFilter();render(); if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
+</script></body></html>
