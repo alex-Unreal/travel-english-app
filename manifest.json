@@ -1,0 +1,10 @@
+{
+  "name": "旅行英文手機卡",
+  "short_name": "旅行英文",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#f7f7f7",
+  "lang": "zh-Hant",
+  "icons": []
+}
